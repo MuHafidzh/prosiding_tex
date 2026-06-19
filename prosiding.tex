@@ -1,0 +1,418 @@
+%==============================================================
+%  TEMPLATE PROSIDING SEMINAR TUGAS AKHIR (Format IEEE 2 kolom)
+%  Departemen Teknik Elektro - HIMATEKTRO ITS
+%  Catatan: isi paragraf sengaja diisi lipsum (placeholder).
+%           Yang ditiru adalah FORMAT/struktur dokumen.
+%==============================================================
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+% ---------- FONT (Times-like) ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}            % Times untuk teks & matematika
+
+% ---------- TATA LETAK HALAMAN ----------
+\usepackage[a4paper,top=1.5cm,bottom=2cm,left=1.6cm,right=1.6cm,
+            headheight=34pt,headsep=12pt,includehead,columnsep=0.6cm]{geometry}
+
+% ---------- PAKET PENDUKUNG ----------
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lipsum}
+\usepackage[font=footnotesize,labelsep=space,labelfont=normalfont]{caption}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- NAMA GAMBAR & TABEL (Bahasa Indonesia) ----------
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\refname}{Daftar Pustaka}
+
+% ---------- KOP/HEADER DI SETIAP HALAMAN ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\setlength{\baselineskip}{10pt}%
+  PROSIDING SEMINAR TUGAS AKHIR 132 (2025)\\
+  Departemen Teknik Elektro\\
+  HIMATEKTRO ITS}
+\renewcommand{\headrulewidth}{0pt}
+
+% ---------- FORMAT JUDUL BAB & SUBBAB (gaya IEEE) ----------
+\renewcommand{\thesection}{\Roman{section}}
+\titleformat{\section}{\centering\normalsize\scshape}{\thesection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.6em}
+
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\subsection}{\normalsize\itshape}{\thesubsection.}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{0.7em}{0.3em}
+
+% ---------- KOTAK PLACEHOLDER UNTUK GAMBAR DUMMY ----------
+\newcommand{\gambardummy}[1][3cm]{%
+  \setlength{\fboxsep}{2pt}%
+  \fcolorbox{black!40}{black!6}{%
+    \begin{minipage}[c][#1][c]{0.92\linewidth}
+      \centering\color{black!55}\itshape [\,Placeholder Gambar\,]
+    \end{minipage}}%
+}
+
+\setlength{\parindent}{1.2em}
+
+%==============================================================
+\begin{document}
+
+% ============ BLOK JUDUL (melebar 2 kolom) ============
+\twocolumn[{%
+      \begin{center}
+        {\fontsize{16}{19}\selectfont\bfseries
+          Dampak Penggunaan Penutup Balik Otomatis Satu Fasa dan Tiga Fasa
+          pada Sistem Sulawesi Utara dan Gorontalo terhadap Kondisi
+          Stabilitas Transien\par}
+        \vspace{1.3em}
+        {\large Yusuf Ewa Setiawansyah, Dimas Fajar Uman Putra, Ni Ketut Aryani\par}
+        \vspace{0.5em}
+        {\normalsize
+          Departemen Teknik Elektro, Fakultas Teknologi Elektro dan Informatika Cerdas,\\
+          Institut Teknologi Sepuluh Nopember (ITS)\\
+          Jl. Arief Rahman Hakim, Surabaya 60111\\
+          e-mail: 5022211008@student.its.ac.id\par}
+      \end{center}
+      \vspace{1.4em}
+    }]
+\thispagestyle{fancy}
+
+% ============ ABSTRAK ============
+\noindent\textbf{\textit{Abstrak}—\textbf{%
+    \lipsum[1]}}
+
+\vspace{0.6em}
+\noindent\textit{\textbf{Kata Kunci}}—\textbf{Kestabilan Sistem Tenaga,
+  Kestabilan Transien, Penutup Balik Otomatis}
+
+% ============ I. PENDAHULUAN ============
+\section{Pendahuluan}
+\lipsum[2-3]
+
+% ============ II. DASAR TEORI ============
+\section{Dasar Teori}
+
+\subsection{Analisis Aliran Daya}
+\lipsum[4]
+\begin{equation}
+  \frac{P_i - jQ_i}{V_i^{*}} = V_i \sum_{j=0}^{n} y_{ij}\, V_j \tag{2.1}
+\end{equation}
+
+\subsection{Kestabilan Transien}
+\lipsum[5]
+\begin{equation}
+  P_g = \frac{E_g E_l}{X}\,\sin\delta \tag{2.2}
+\end{equation}
+
+\begin{figure}[H]
+  \centering
+  \gambardummy[4cm]
+  \caption{Power-Angle Curve.}
+  \label{fig:pac}
+\end{figure}
+
+\lipsum[6]
+
+\subsection{Penutup Balik Otomatis (\textit{Auto-Recloser})}
+\lipsum[7]
+
+\begin{figure}[H]
+  \centering
+  \gambardummy[2.3cm]
+  \caption{Prinsip Kerja Penutup Balik Otomatis pada Gangguan Temporer.}
+  \label{fig:pbo-temp}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \gambardummy[2.3cm]
+  \caption{Prinsip Kerja Penutup Balik Otomatis pada Gangguan Permanen.}
+  \label{fig:pbo-perm}
+\end{figure}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua.
+
+\subsection{Synchrocheck Relay}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Parameter
+synchrocheck relay pada standar SPLN 05:002-2021 sebagai berikut.
+\begin{enumerate}[leftmargin=*,topsep=2pt,itemsep=1pt]
+  \item Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+  \item Sed do eiusmod tempor incididunt ut labore et dolore magna.
+  \item Ut enim ad minim veniam, quis nostrud exercitation ullamco.
+\end{enumerate}
+
+% ============ III. METODOLOGI ============
+\section{Metodologi}
+\lipsum[8]
+
+\begin{figure}[H]
+  \centering
+  \gambardummy[2.2cm]
+  \caption{Gangguan Muncul di Saluran A-B.}
+  \label{fig:m1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \gambardummy[2.2cm]
+  \caption{Gangguan Hilang di Saluran A-B.}
+  \label{fig:m2}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \gambardummy[2.2cm]
+  \caption{CB \textit{Close} pada Sisi Gardu B.}
+  \label{fig:m3}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \gambardummy[2.2cm]
+  \caption{CB \textit{Close} pada Sisi Gardu A.}
+  \label{fig:m4}
+\end{figure}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua.
+
+% --- Tabel 1 ---
+\begin{table}[H]
+  \caption{Urutan Simulasi \textit{Single-Phase Autorecloser} Gangguan Temporer}
+  \label{tab:1}
+  \centering
+  \footnotesize\begin{tabular}{cl}
+    \toprule
+    \textbf{Time (s)} & \textbf{Event}                                            \\
+    \midrule
+    1                 & Gangguan \textit{Single-Phase to Ground} di Saluran 1 A-B \\
+    1.12              & CB A-B Open                                               \\
+    1.42              & Gangguan dihilangkan                                      \\
+    2.12              & CB A-B Close                                              \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% --- Tabel 2 ---
+\begin{table}[H]
+  \caption{Urutan Simulasi \textit{Single-Phase Autorecloser} Gangguan Permanen}
+  \label{tab:2}
+  \centering
+  \footnotesize\begin{tabular}{cl}
+    \toprule
+    \textbf{Time (s)} & \textbf{Event}                                            \\
+    \midrule
+    1                 & Gangguan \textit{Single-Phase to Ground} di Saluran 1 A-B \\
+    1.12              & CB A-B Open                                               \\
+    2.12              & CB A-B Close                                              \\
+    2.24              & CB A-B Open                                               \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% --- Tabel 3 ---
+\begin{table}[H]
+  \caption{Urutan Simulasi \textit{Three-Phase Autorecloser} Gangguan Temporer}
+  \label{tab:3}
+  \centering
+  \footnotesize\begin{tabular}{cl}
+    \toprule
+    \textbf{Time (s)} & \textbf{Event}                                           \\
+    \midrule
+    1                 & Gangguan \textit{Three-Phase to Ground} di Saluran 1 A-B \\
+    1.12              & CB A-B Open                                              \\
+    1.42              & Gangguan dihilangkan                                     \\
+    4.12              & CB B Close                                               \\
+    5.12              & CB A Close                                               \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% --- Tabel 4 ---
+\begin{table}[H]
+  \caption{Urutan Simulasi \textit{Three-Phase Autorecloser} Gangguan Permanen}
+  \label{tab:4}
+  \centering
+  \footnotesize\begin{tabular}{cl}
+    \toprule
+    \textbf{Time (s)} & \textbf{Event}                                           \\
+    \midrule
+    1                 & Gangguan \textit{Three-Phase to Ground} di Saluran 1 A-B \\
+    1.12              & CB A-B Open                                              \\
+    4.12              & CB B Close                                               \\
+    5.12              & CB A Close                                               \\
+    5.24              & CB A-B Open                                              \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ============ IV. HASIL DAN PEMBAHASAN ============
+\section{Hasil dan Pembahasan}
+% subbab pada bagian ini memakai huruf kecil (a, b, c, ...) seperti dokumen asli
+\renewcommand{\thesubsection}{\alph{subsection}}
+
+\subsection{Kondisi Stabil pada Gangguan Temporer}
+\lipsum[9]
+
+\begin{figure}[H]
+  \centering
+  \gambardummy[3cm]
+  \caption{Respon Sistem Tegangan (a), Frekuensi (b), Sudut Tegangan (c) TSK -- ISM SPAR.}
+  \label{fig:h1}
+\end{figure}
+
+\subsection{Kondisi Stabil pada Gangguan Permanen}
+\lipsum[10]
+
+\begin{figure}[H]
+  \centering
+  \gambardummy[3cm]
+  \caption{Respon Sistem Tegangan (a), Frekuensi (b), Sudut Tegangan (c) ISM -- TLMT SPAR.}
+  \label{fig:h2}
+\end{figure}
+
+\subsection{Kondisi Tidak Stabil pada Gangguan Permanen}
+\lipsum[11]
+
+\begin{figure}[H]
+  \centering
+  \gambardummy[3cm]
+  \caption{Respon Sistem Tegangan (a), Frekuensi (b), Sudut Tegangan (c) LPN -- OTM TPAR.}
+  \label{fig:h3}
+\end{figure}
+
+\subsection{Saluran dengan Loading Terbesar}
+\lipsum[12]
+
+\begin{figure}[H]
+  \centering
+  \gambardummy[3cm]
+  \caption{Respon Sistem Tegangan (a), Frekuensi (b), Sudut Tegangan (c) TKR -- ISM SPAR.}
+  \label{fig:h4}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \gambardummy[3cm]
+  \caption{Respon Sistem Tegangan (a), Frekuensi (b), Sudut Tegangan (c) TKR -- ISM TPAR.}
+  \label{fig:h5}
+\end{figure}
+
+\subsection{Saluran Dekat dengan Pembangkit}
+\lipsum[13]
+
+\begin{figure}[H]
+  \centering
+  \gambardummy[3.3cm]
+  \caption{Respon Sistem Tegangan (a), Frekuensi (b), Sudut Tegangan (c) TMR -- ISM SPAR dan Sudut Rotor PLTU SLT 3 (d).}
+  \label{fig:h6}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \gambardummy[3.3cm]
+  \caption{Respon Sistem Tegangan (a), Frekuensi (b), Sudut Tegangan (c) TMR -- ISM TPAR dan Sudut Rotor PLTU SLT 3 (d).}
+  \label{fig:h7}
+\end{figure}
+
+\subsection{Saluran Jauh dengan Pembangkit}
+\lipsum[14]
+
+\begin{figure}[H]
+  \centering
+  \gambardummy[3cm]
+  \caption{Respon Sistem Tegangan (a), Frekuensi (b), Sudut Tegangan (c) LKP -- MSM SPAR.}
+  \label{fig:h8}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \gambardummy[3cm]
+  \caption{Respon Sistem Tegangan (a), Frekuensi (b), Sudut Tegangan (c) LKP -- MSM TPAR.}
+  \label{fig:h9}
+\end{figure}
+
+% ============ V. KESIMPULAN ============
+\section{Kesimpulan}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua.
+\begin{enumerate}[leftmargin=*,topsep=2pt,itemsep=2pt]
+  \item Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+        eiusmod tempor incididunt ut labore et dolore magna aliqua.
+  \item Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
+        nisi ut aliquip ex ea commodo consequat.
+  \item Duis aute irure dolor in reprehenderit in voluptate velit esse
+        cillum dolore eu fugiat nulla pariatur.
+  \item Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
+        officia deserunt mollit anim id est laborum.
+  \item Sed ut perspiciatis unde omnis iste natus error sit voluptatem
+        accusantium doloremque laudantium.
+\end{enumerate}
+
+% ============ DAFTAR PUSTAKA ============
+\begin{thebibliography}{99}
+  \small
+  \bibitem{ref1} A. Penulis dan B. Penulis, ``Judul referensi lorem ipsum dolor sit amet,'' \textit{Nama Jurnal}, vol.~1, no.~2, hlm.~10--20, 2025.
+  \bibitem{ref2} C. Penulis, D. Penulis, dan E. Penulis, ``Consectetur adipiscing elit sed do eiusmod,'' \textit{IEEE Transactions on Power Systems}, vol.~36, no.~4, hlm.~3271--3281, 2021.
+  \bibitem{ref3} F. Penulis, \textit{Judul Buku Lorem Ipsum}, edisi ke-2.\ Kota: Penerbit, 1999.
+  \bibitem{ref4} G. Penulis \textit{et al.}, ``Ut enim ad minim veniam quis nostrud,'' \textit{Journal of Power and Energy}, vol.~13, no.~2, hlm.~43--56, 2025.
+  \bibitem{ref5} H. Penulis dan I. Penulis, ``Duis aute irure dolor in reprehenderit,'' dalam \textit{Prosiding Konferensi}, 2020, hlm.~1--8.
+  \bibitem{ref6} PT.\ Lorem Ipsum, ``Standar dan Pedoman Lorem Ipsum,'' 2012.
+\end{thebibliography}
+
+% ============ LAMPIRAN ============
+\section*{Lampiran}
+% Tabel lampiran melebar 2 kolom dan diberi label "Lampiran" (bukan "Tabel")
+\renewcommand{\tablename}{Lampiran}
+\setcounter{table}{0}
+
+\begin{table*}[t]
+  \caption{Hasil Simulasi PBO SPAR Gangguan Temporer dan Permanen}
+  \label{lamp:1}
+  \centering\footnotesize
+  \begin{tabular}{lcclcc}
+    \toprule
+    \multirow{2}{*}{\textbf{Nama Saluran}} & \textbf{Gangguan Temporer} & \textbf{Gangguan Permanen} &
+    \multirow{2}{*}{\textbf{Nama Saluran}} & \textbf{Gangguan Temporer} & \textbf{Gangguan Permanen}                                              \\
+                                           & \textbf{Ket.}              & \textbf{Ket.}              &            & \textbf{Ket.} & \textbf{Ket.} \\
+    \midrule
+    AMR - LPN                              & Stabil                     & Stabil                     & OTM - LLK  & Stabil        & Stabil        \\
+    AGK - ISM                              & Stabil                     & Stabil                     & OTM - MLB  & Stabil        & Stabil        \\
+    BTG - LKP                              & Stabil                     & Stabil                     & PND - LKP  & Stabil        & Stabil        \\
+    LKP - MSM                              & Stabil                     & Stabil                     & TKR - ISM  & Stabil        & Stabil        \\
+    LPN - OTM                              & Stabil                     & Stabil                     & TMR - KEMA & Stabil        & Stabil        \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+  \caption{Hasil Simulasi PBO TPAR Gangguan Temporer dan Permanen}
+  \label{lamp:2}
+  \centering\footnotesize
+  \begin{tabular}{lcclcc}
+    \toprule
+    \multirow{2}{*}{\textbf{Nama Saluran}} & \textbf{Gangguan Temporer} & \textbf{Gangguan Permanen} &
+    \multirow{2}{*}{\textbf{Nama Saluran}} & \textbf{Gangguan Temporer} & \textbf{Gangguan Permanen}                                              \\
+                                           & \textbf{Ket.}              & \textbf{Ket.}              &            & \textbf{Ket.} & \textbf{Ket.} \\
+    \midrule
+    AMR - LPN                              & Stabil                     & Tidak Stabil               & OTM - LLK  & Stabil        & Tidak Stabil  \\
+    AGK - ISM                              & Stabil                     & Tidak Stabil               & OTM - MLB  & Stabil        & Stabil        \\
+    BTG - LKP                              & Stabil                     & Stabil                     & PND - LKP  & Stabil        & Stabil        \\
+    LKP - MSM                              & Stabil                     & Tidak Stabil               & TKR - ISM  & Stabil        & Tidak Stabil  \\
+    LPN - OTM                              & Stabil                     & Tidak Stabil               & TMR - KEMA & Stabil        & Tidak Stabil  \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\end{document}
